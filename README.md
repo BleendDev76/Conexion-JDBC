@@ -3,6 +3,11 @@
 CRUD de libros sobre MySQL usando JDBC puro, sin ORM. Proyecto de escritorio con
 interfaz Swing: lista los libros de la base, agrega, edita y elimina registros.
 
+> **Sobre el `.env`:** este repositorio incluye el archivo `.env` **a propósito**. Las
+> credenciales son genéricas (`root` / `Informatica.25`) y solo sirven para un MySQL
+> local de práctica. En un proyecto real el `.env` va en `.gitignore` y las credenciales
+> nunca se suben.
+
 ## Qué muestra
 
 - Conexión a MySQL con `DriverManager`.
@@ -31,14 +36,21 @@ CREATE TABLE libro (
 
 ## Configuración
 
-La conexión se lee de variables de entorno, con valores por defecto para desarrollo
-local:
+`ConexionDB` resuelve cada valor en este orden:
 
-| Variable | Valor por defecto |
-|---|---|
-| `DB_URL` | `jdbc:mysql://localhost:3306/libreria` |
-| `DB_USER` | `root` |
-| `DB_PASSWORD` | *(vacío)* |
+1. Variable de entorno del sistema (`DB_URL`, `DB_USER`, `DB_PASSWORD`).
+2. Clave del archivo `.env` en el directorio de trabajo.
+3. Valor por defecto en el código.
+
+El `.env` del repo trae los valores de práctica:
+
+```env
+DB_URL=jdbc:mysql://localhost:3306/libreria
+DB_USER=root
+DB_PASSWORD=Informatica.25
+```
+
+Si tu MySQL local usa otra clave, edita el `.env` o define la variable de entorno:
 
 ```bash
 export DB_PASSWORD=tu_clave
